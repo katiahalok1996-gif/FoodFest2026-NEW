@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Food Fest — Каталог продуктов</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+  h1 { text-align: center; color: #e67e22; }
+  #search { width: 100%; padding: 10px; margin: 10px 0; font-size: 16px; }
+  .group { border: 1px solid #ccc; padding: 15px; margin: 10px 0; cursor: pointer; background: #fff; }
+  .group h3 { margin: 0; }
+  .products { display: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 15px; }
+  .product-card { border: 1px solid #aaa; padding: 10px; width: 150px; text-align: center; background: #fff; }
+  .product-card img { width: 100%; height: auto; }
+  button { padding: 5px 10px; margin-top: 5px; cursor: pointer; background: #e67e22; color: #fff; border: none; }
+  button:hover { background: #d35400; }
+  #cart { position: fixed; top: 20px; right: 20px; border: 1px solid #ccc; padding: 10px; background: #fff; width: 200px; }
+  #cart h3 { margin: 0 0 10px 0; }
+</style>
+</head>
+<body>
+
+<h1>Food Fest</h1>
+<input type="text" id="search" placeholder="Поиск товаров...">
+
+<div id="cart">
+  <h3>Корзина</h3>
+  <ul id="cartItems"></ul>
+  <p>Итого: <span id="total">0</span>₽</p>
+</div>
+
+<!-- Пример групп -->
+<div class="group">
+  <h3>Фрукты</h3>
+  <div class="products">
+    <div class="product-card" data-name="Яблоко" data-price="50">
+      <img src="https://i.imgur.com/1Aq7Y3n.jpg" alt="Яблоко">
+      <h4>Яблоко</h4>
+      <p>Цена: 50₽</p>
+      <button class="add-to-cart">Добавить в корзину</button>
+      <button class="order-tg">Заказать в Telegram</button>
+    </div>
+    <div class="product-card" data-name="Банан" data-price="40">
+      <img src="https://i.imgur.com/JF6o3bg.jpg" alt="Банан">
+      <h4>Банан</h4>
+      <p>Цена: 40₽</p>
+      <button class="add-to-cart">Добавить в корзину</button>
+      <button class="order-tg">Заказать в Telegram</button>
+    </div>
+  </div>
+</div>
+
+<div class="group">
+  <h3>Ягоды</h3>
+  <div class="products">
+    <div class="product-card" data-name="Клубника" data-price="120">
+      <img src="https://i.imgur.com/HB9mKj9.jpg" alt="Клубника">
+      <h4>Клубника</h4>
+      <p>Цена: 120₽</p>
+      <button class="add-to-cart">Добавить в корзину</button>
+      <button class="order-tg">Заказать в Telegram</button>
+    </div>
+  </div>
+</div>
+
+<!-- Остальные группы -->
+<!-- Используем placeholders -->
+<div class="group"><h3>Группа 3</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 4</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 5</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 6</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 7</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 8</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 9</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 10</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 11</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 12</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 13</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 14</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 15</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 16</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 17</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 18</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 19</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 20</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 21</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 22</h3><div class="products"></div></div>
+<div class="group"><h3>Группа 23</h3><div class="products"></div></div>
+
+<script>
+  // Раскрытие группы по клику
+  const groups = document.querySelectorAll('.group h3');
+  groups.forEach(title => {
+    title.addEventListener('click', function() {
